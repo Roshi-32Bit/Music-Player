@@ -1,0 +1,421 @@
+:root {
+  --bg-page: #000000;
+  --brown-chassis: #A05B43;
+  --brown-body: #783B2C;
+  --grey-top: #2B2B2B;
+  --grey-bezel: #383838;
+  --accent: #F2B36D;
+  --black-text: #111111;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: "Jersey 10", sans-serif;
+  font-style: normal;
+}
+
+
+/* Chasis para simular el borde marrón superior y las pestañas */
+.walkman-chassis {
+  position: relative;
+  background-color: var(--brown-chassis);
+  border-radius: 24px;
+  padding-top: 4px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.49);
+}
+
+.top-bumpers {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  z-index: 0;
+}
+
+.bumper {
+  width: 60px;
+  height: 40px;
+  background: transparent;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.bumper img{
+  width: 70px;
+  height: 25px;
+  background: transparent;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+#bumper-exit{
+  position: absolute;
+  right: 20px;
+  top: -10px;
+  width: 80px;
+  height: 40px;
+}
+
+/* Reproductor Principal */
+.player {
+  width: 340px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  -webkit-app-region: drag;
+}
+
+/* --- PANEL SUPERIOR --- */
+.top-panel {
+  background-color: var(--grey-top);
+  padding: 20px 20px 25px;
+  -webkit-app-region: drag;
+}
+
+.logo {
+  color: #706f6f;
+  margin: 0 0 10px 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.screen-bezel {
+  background-color: var(--grey-bezel);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+}
+
+.screen-glass {
+  height: 170px;
+  background-color: #0A0A0A;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 10px 20px rgba(0,0,0,0.9);
+}
+
+/* Cassette Interior */
+.cassette-bg {
+  position: absolute;
+  top: 5px; left: 5px; right: 5px; bottom: 5px;
+  background-size: contain;
+  background-position: center;
+  border-radius: 6px;
+  opacity: 0.9;
+}
+
+.cassette-bg img{
+  height: 100%;
+  width: 100%;
+  object-fit: fill;
+}
+
+
+.cassette-ui {
+  position: absolute;
+  top: 5px; left: 5px; right: 5px; bottom: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.cassette-label {
+  width: 75%;
+  height: 35px;
+  background-color: rgba(230, 230, 230, 0.9);
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 2px;
+}
+
+.cassette-title {
+  font-family: "Jersey 10", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: 1.5px;
+  transform: rotate(-3deg);
+}
+
+.cassette-reels-container {
+  width: 80%;
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reel {
+  width: 45px;
+  height: 45px;
+  background-color: rgba(160, 160, 160, 0.85);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid rgba(100, 100, 100, 0.5);
+}
+
+.gear {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 4px dashed #444;
+}
+
+.center-hole {
+  width: 75px;
+  height: 35px;
+  background-color: rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.cassette-bridge {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 25px;
+  background-color: rgba(140, 140, 140, 0.85);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* Franjas Diagonales de Reflejo */
+.reflections {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.stripe {
+  position: absolute;
+  width: 45px;
+  height: 300px;
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: rotate(35deg);
+  top: -50px;
+}
+
+.stripe-1 { left: 10px; }
+.stripe-2 { left: 110px; }
+.stripe-3 { left: 210px; }
+
+
+/* --- PANEL INFERIOR --- */
+.bottom-panel {
+  background-color: var(--brown-body);
+  padding: 20px 25px 30px;
+  display: flex;
+  flex-direction: column;
+
+  -webkit-app-region: no-drag;
+}
+
+
+
+.music-icon {
+  background: none;
+  border: none;
+  height: 40px;
+  width: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.music-icon img{
+  height: 35px;
+  width: 35px;
+
+  object-fit: contain;
+  align-self: flex-end;
+  image-rendering: pixelated;
+}
+
+.music-icon:hover{
+  transform: scale(1.1);
+}
+
+/* Sliders (Barras) */
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent);
+
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+.song-slider {
+  background: var(--accent);
+}
+
+.volume-slider {
+  background: var(--accent);
+}
+
+/* Tiempos */
+.time-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Botones Principales */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  gap: 5px
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: var(--accent);
+  height: 40px;
+  width: 40px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.btn-icon img{
+  height: 35px;
+  width: 35px;
+
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.btn-icon:hover {
+  transform: scale(1.1);
+}
+
+.btn-play, .btn-pause {
+  background-color: transparent;
+  border: none;
+  width: 60px;
+  height: 60px;
+
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.btn-play img, .btn-pause img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  padding-left: 6px;
+  image-rendering: pixelated;
+}
+
+.btn-play{
+  display: flex;
+}
+
+.btn-pause{
+  display: none;
+}
+
+.btn-play:hover, .btn-pause:hover {
+  transform: scale(1.05);
+}
+
+
+/* Control de Volumen */
+.volume-section {
+  image-rendering: pixelated;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vol-icon {
+  background-color: transparent;
+
+  height: 30px;
+  width: 30px;
+  image-rendering: pixelated;
+}
+
+.vol-icon img{
+  background-color: transparent;
+
+  height: 30px;
+  width: 30px;
+}
+
+#cassette-ui {
+  transition: transform 0.5s ease;
+}
+
+/* Animación de salida */
+.slide-out {
+  animation: slideOut 0.5s forwards;
+}
+
+
+@keyframes slideOut {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100px); /* O el desplazamiento que prefieras */
+    opacity: 0;
+  }
+}
+
+.spin {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
