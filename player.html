@@ -5,140 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KUMA Music Player</title>
   <link rel="stylesheet" href="css/stylePlayer.css">
-
-  <!-- Iconos y Fuentes -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Jacquard+12&family=Petit+Formal+Script&display=swap" rel="stylesheet">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Jacquard+12&family=Jersey+10&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="node_modules/@hackernoon/pixel-icon-library/fonts/iconfont.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- TODO: Cambiar el diseño a uno mas similar a un walkman, con botones físicos 
-  y una pantalla para mostrar la carátula del álbum y el título de la canción. Además, 
-  agregar animaciones para los carretes del cassette y reflejos en la pantalla. Ademas, 
-  mejorar animacion de cambio de musica -->
-
-<!-- Contenedor Base -->
-<div class="walkman-chassis">
-  <!-- Botones superiores -->
+<!-- Contenedor Base: el discman -->
+<div class="discman-chassis">
+  <!-- Botones superiores (sobresalen detrás del borde superior) -->
   <div class="top-bumpers">
-    <div class="bumper">
-      <img src="img/Btn.png" id="bumper-play">
-    </div>
-    <div class="bumper">
-      <img src="img/Btn.png" id="bumper-pause">
-    </div>
-    <div class="bumper">
-      <img src="img/Btn.png" id="bumper-exit">
+    <div class="bumper"><img src="img/Btn.png" id="bumper-play" alt=""></div>
+    <div class="bumper"><img src="img/Btn.png" id="bumper-pause" alt=""></div>
+    <div class="bumper"><img src="img/Btn.png" id="bumper-exit" alt="Cerrar" title="Cerrar"></div>
+  </div>
+
+  <!-- [EDITADO] Cuerpo base del discman (define el tamaño y proporción) -->
+  <img src="img/discman_body.png" class="capa body-img" alt="Discman">
+
+  <!-- [EDITADO] Disco giratorio y carátula centrada en el eje -->
+  <div class="discman-bg" id="discman-ui">
+    <div class="gear">
+      <img src="img/discman_disc.jpg" id="cover" alt="">
+      <img src="img/discman_disc_details.png" class="capa disc-img" alt="">
     </div>
   </div>
 
-  <div class="player">
-    <!-- Sección Superior -->
-    <div class="top-panel">
-      <h1 class="logo">KUMA </h1>
+  <!-- [EDITADO] Tapa translúcida por encima del disco -->
+  <img src="img/discman_lid.png" class="capa lid-img" alt="">
 
-      <!-- Ventana y Cassette -->
-      <div class="screen-bezel">
-        <div class="screen-glass">
-          <!-- Fondo -->
-          <div class="cassette-bg" id="cassette-ui">
-            <img src="img/Sabrina.jpg" id="cover">
-          </div>
-
-          <!-- Elementos físicos del cassette -->
-          <div class="cassette-ui">
-            <div class="cassette-label">
-              <span class="cassette-title" id="cassette-title" ></span>
-            </div>
-
-            <div class="cassette-reels-container">
-              <div class="reel">
-                <div class="gear"></div>
-              </div>
-              <div class="center-hole"></div>
-              <div class="reel">
-                <div class="gear"></div>
-              </div>
-            </div>
-
-            <div class="cassette-bridge"></div>
-          </div>
-
-          <!-- Reflejos -->
-          <div class="reflections">
-            <div class="stripe stripe-1"></div>
-            <div class="stripe stripe-2"></div>
-            <div class="stripe stripe-3"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sección Inferior -->
-    <div class="bottom-panel">
-      <div class="music-icon">
-        <img src="img/MusicNote.png" id="music-note" onclick="noteChange()">
-      </div>
-
-      <div class="audio-section">
-        <audio id="songs">
-          <source src="" type="audio/mp3">
-        </audio>
-      </div>
-
-      <div class="song-section">
-        <input type="range" class="slider song-slider" id="song-slider" min="0" value="0" step="0.01" oninput="manualUpdateBar()">
-        <label class="time-labels">
-          <span id="current-time">0:00</span>
-          <span id="final-time">0:00</span>
-        </label>
-      </div>
-
-      <div class="controls">
-
-        <button class="btn-icon" >
-          <img src="img/Shuffle.png" id="btn-shuffle" onclick="shuffleChange()">
-        </button>
-
-        <button class="btn-icon" id="btn-backward" onclick="backwardSong()">
-          <img src="img/Backward.png">
-        </button>
-
-        <button class="btn-play" id="btn-play" onclick="playSong()">
-          <img src="img/Play.png">
-        </button>
-
-        <button class="btn-pause" id="btn-pause" onclick="pauseSong()">
-          <img src="img/Pause.png">
-        </button>
-
-        <button class="btn-icon" id="btn-forward" onclick="fowardSong()">
-          <img src="img/Forward.png">
-        </button>
-
-        <button class="btn-icon">
-          <img src="img/Repeat.png" id="btn-repeat" onclick="repeatChange()">
-        </button>
-
-      </div>
-
-      <div class="volume-section">
-        <img src="img/Mute.png" class="vol-icon">
-        <input type="range" class="slider volume-slider" id="volume-slider" min="0" max="1" value="1" step="0.01">
-        <img src="img/Volume.png" class="vol-icon">
-      </div>
-    </div>
+  <!-- Pantalla LCD (integrada en el recuadro verde del cuerpo) -->
+  <div class="lcd">
+    <div class="discman-label">
+      <span class="discman-title" id="discman-title"></span></div>
+    <label class="time-labels">
+      <span class="estado"></span>
+      <span><span id="current-time">0:00</span> / <span id="final-time">0:00</span></span>
+      <span><b class="ind-shuffle">S</b> <b class="ind-repeat">R</b></span>
+    </label>
+    <input type="range" class="slider song-slider" id="song-slider" min="0" value="0" step="0.01" oninput="manualUpdateBar()" aria-label="Progreso">
   </div>
+
+  <!-- LED indicador en pixel art -->
+  <div class="led"></div>
+
+  <audio id="songs"><source src="" type="audio/mp3"></audio>
+
+  <!-- Botones físicos sobre la carcasa -->
+    <button type="button" class="btn-icon boton-shuffle" id="btn-shuffle" onclick="shuffleChange()" title="Aleatorio" aria-label="Aleatorio">
+      <i class="hn hn-shuffle-solid" aria-hidden="true"></i>
+    </button>
+    
+    <button type="button" class="btn-icon" id="btn-backward" onclick="backwardSong()" title="Anterior" aria-label="Anterior">
+      <i class="hn hn-angle-left-solid" aria-hidden="true"></i>
+    </button>
+    
+    <button type="button" class="btn-play" id="btn-play" onclick="playSong()" title="Reproducir" aria-label="Reproducir">
+      <i class="hn hn-play-solid" aria-hidden="true"></i>
+    </button>
+    
+    <button type="button" class="btn-pause" id="btn-pause" onclick="pauseSong()" title="Pausar" aria-label="Pausar">
+      <i class="hn hn-pause-solid" aria-hidden="true"></i>
+    </button>
+    
+    <button type="button" class="btn-icon" id="btn-forward" onclick="fowardSong()" title="Siguiente" aria-label="Siguiente">
+      <i class="hn hn-angle-right-solid" aria-hidden="true"></i>
+    </button>
+    
+    <button type="button" class="btn-icon boton-repeat" id="btn-repeat" onclick="repeatChange()" title="Repetir" aria-label="Repetir">
+      <i class="hn hn-refresh-solid" aria-hidden="true"></i>
+    </button>
+
+  <!-- Ruedita de volumen acoplada al borde derecho -->
+  <div class="volume-section">
+    <img src="img/Volume.png" class="vol-icon" alt="">
+    <input type="range" class="slider volume-slider" id="volume-slider" min="0" max="1" value="1" step="0.01" aria-label="Volumen">
+    <img src="img/Mute.png" class="vol-icon" alt="">
+  </div>
+
+  <img src="img/MusicNote.png" id="music-note" onclick="noteChange()" alt="Nota musical">
 </div>
 
-<script src="btnlogic.js"></script>
-<script src="electron.js"></script>
+<script src="js/btnlogic.js"></script>
+<script src="js/electron.js"></script>
 </body>
 </html>

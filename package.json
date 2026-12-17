@@ -1,0 +1,14 @@
+{
+  "name": "kame-music-player",
+  "version": "1.0.0",
+  "main": "js/electron.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.8.1"
+  },
+  "dependencies": {
+    "@hackernoon/pixel-icon-library": "^1.1.0"
+  }
+}

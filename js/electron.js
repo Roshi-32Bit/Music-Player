@@ -5,7 +5,7 @@ const iconPath = path.join(__dirname, '../img/Icon.png');
 
 function createWindow(){
   let win = new BrowserWindow({
-    width: 380,
+    width: 400,
     height: 650,
     resizable: false,
     autoHideMenuBar: true,

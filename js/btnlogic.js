@@ -1,27 +1,21 @@
 const playlist =
   [{
-    titulo: "Enter Sandman",
-    artista: "Metallica",
+    titulo: "DK1",
+    artista: "DK",
     portada: "img/Portada1.png",
-    archivo: "media/EnterSandman.mp3"
+    archivo: "media/DK1.mp3"
   },
   {
-    titulo: "Highway to Hell",
-    artista: "ACDC",
+    titulo: "DK2",
+    artista: "DK",
     portada: "img/Portada2.png",
-    archivo: "media/HighwayToHell.mp3"
+    archivo: "media/DK2.mp3"
   },
   {
-    titulo: "Given Up",
-    artista: "Linkin Park",
+    titulo: "DK3",
+    artista: "DK",
     portada: "img/Portada3.png",
-    archivo: "media/GivenUp.mp3"
-  },
-  {
-    titulo: "Violent Pornography",
-    artista: "System Of A Down",
-    portada: "img/Portada4.png",
-    archivo: "media/ViolentPorn.mp3"
+    archivo: "media/DK3.mp3"
   }];
 
 
@@ -142,9 +136,11 @@ audio.addEventListener('ended', ()=>{
 
 //Cambia el nombre de la cancion
 function changeName(){
-  const songTitle = document.getElementById("cassette-title");
+  const songTitle = document.getElementById("discman-title");
 
   songTitle.innerText = playlist[indiceActual].titulo;
+  // [EDITADO] desplaza el título en el LCD si es largo
+  songTitle.classList.toggle("largo", playlist[indiceActual].titulo.length > 16);
 }
 //Actualiza el nombre al iniciar el programa
 changeName();
@@ -263,9 +259,9 @@ function pauseSong() {
 
 //Avanza la playlist
 function fowardSong(){
-  const cassette = document.getElementById("cassette-ui");
+  const discman = document.getElementById("discman-ui");
   soundOpen.play();
-  cassette.classList.add("slide-out");
+  discman.classList.add("slide-out");
 
 setTimeout(() => {
     if (isShuffleActive) {
@@ -286,7 +282,7 @@ setTimeout(() => {
     changeCover();
     playToPause();
 
-    cassette.classList.remove("slide-out");
+    discman.classList.remove("slide-out");
     soundClose.play();
 
     playSong();
@@ -295,9 +291,9 @@ setTimeout(() => {
 
 //Retrocede la playlist
 function backwardSong(){
-  const cassette = document.getElementById("cassette-ui");
+  const discman = document.getElementById("discman-ui");
   soundOpen.play();
-  cassette.classList.add("slide-out");
+  discman.classList.add("slide-out");
 
   setTimeout(() => {
       indiceActual--;
@@ -319,6 +315,8 @@ function backwardSong(){
 
   soundClose.play();
   audio.play();
+  // [EDITADO] el CD también gira al retroceder
+  document.querySelectorAll(".gear").forEach(i => i.classList.add("spin"));
   }, 500);
 }
 
